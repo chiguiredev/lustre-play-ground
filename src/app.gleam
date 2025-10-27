@@ -7,13 +7,14 @@ import lustre/event
 
 // Creating the model of the app, this is where the state structure of the app
 // is declare in types
-type Model =
-  Int
+type Model {
+  Model(count: Int)
+}
 
 // This function initializes the Model of the app
 // init init: fn(start_args) -> model,
 fn init(_args) -> Model {
-  0
+  Model(count: 0)
 }
 
 // Defines the ways our app state can change
@@ -26,8 +27,8 @@ type Msg {
 // update update: fn(model, msg) -> model,
 fn update(model: Model, msg: Msg) -> Model {
   case msg {
-    UserClickIncrement -> model + 1
-    UserClickDecrement -> model - 1
+    UserClickIncrement -> Model(count: model.count + 1)
+    UserClickDecrement -> Model(count: model.count - 1)
   }
 }
 
@@ -46,9 +47,9 @@ fn view(model: Model) -> Element(Msg) {
       ),
     ]),
     html.div([attribute.class("flex justify-center width-100 gap-4 mt-4")], [
-      html.button([event.on_click(UserClickIncrement)], [html.text("Increment")]),
-      html.p([], [html.text(int.to_string(model))]),
       html.button([event.on_click(UserClickDecrement)], [html.text("Decrement")]),
+      html.p([], [html.text(int.to_string(model.count))]),
+      html.button([event.on_click(UserClickIncrement)], [html.text("Increment")]),
     ]),
   ])
 }
