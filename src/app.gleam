@@ -13,11 +13,15 @@ type Model {
   Model(expenses: List(Expense))
 }
 
+fn create_init_expenses() -> List(Expense) {
+  [
+    Expense(title: "title", description: "description", amount: 4.5),
+    Expense(title: "title", description: "description", amount: 4.5),
+  ]
+}
+
 fn init(_args) -> Model {
-  Model(expenses: [
-    Expense(title: "title", description: "description", amount: 4.5),
-    Expense(title: "title", description: "description", amount: 4.5),
-  ])
+  Model(expenses: create_init_expenses())
 }
 
 type Msg
