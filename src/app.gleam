@@ -1,13 +1,14 @@
-import lustre/attribute
 import gleam/int
 import lustre
+import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
 import lustre/event
 
 // Creating the model of the app, this is where the state structure of the app
 // is declare in types
-type Model = Int
+type Model =
+  Int
 
 // This function initializes the Model of the app
 // init init: fn(start_args) -> model,
@@ -39,21 +40,16 @@ fn update(model: Model, msg: Msg) -> Model {
 fn view(model: Model) -> Element(Msg) {
   element.fragment([
     html.head([], [
-      html.script([attribute.src("https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4")], ""),
+      html.script(
+        [attribute.src("https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4")],
+        "",
+      ),
     ]),
-    html.div([attribute.class("flex gap-4 width-100 justify-center mt-4")], [
-      html.button(
-        [event.on_click(UserClickIncrement)],
-        [html.text("Increment")]
-      ),
-      html.p([],
-        [html.text(int.to_string(model))]
-      ),
-      html.button(
-        [event.on_click(UserClickDecrement)],
-        [html.text("Decrement")]
-      )
-    ])
+    html.div([attribute.class("flex justify-center width-100 gap-4 mt-4")], [
+      html.button([event.on_click(UserClickIncrement)], [html.text("Increment")]),
+      html.p([], [html.text(int.to_string(model))]),
+      html.button([event.on_click(UserClickDecrement)], [html.text("Decrement")]),
+    ]),
   ])
 }
 
