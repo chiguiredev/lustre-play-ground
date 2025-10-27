@@ -1,43 +1,31 @@
-import gleam/int
+import gleam/float
+import gleam/list
 import lustre
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
-import lustre/event
 
-// Creating the model of the app, this is where the state structure of the app
-// is declare in types
+pub type Expense {
+  Expense(title: String, description: String, amount: Float)
+}
+
 type Model {
-  Model(count: Int)
+  Model(expenses: List(Expense))
 }
 
-// This function initializes the Model of the app
-// init init: fn(start_args) -> model,
 fn init(_args) -> Model {
-  Model(count: 0)
+  Model(expenses: [
+    Expense(title: "title", description: "description", amount: 4.5),
+    Expense(title: "title", description: "description", amount: 4.5),
+  ])
 }
 
-// Defines the ways our app state can change
-type Msg {
-  UserClickIncrement
-  UserClickDecrement
+type Msg
+
+fn update(model: Model, _msg: Msg) -> Model {
+  model
 }
 
-// This understands the msg and returns a new model with the mutation done
-// update update: fn(model, msg) -> model,
-fn update(model: Model, msg: Msg) -> Model {
-  case msg {
-    UserClickIncrement -> Model(count: model.count + 1)
-    UserClickDecrement -> Model(count: model.count - 1)
-  }
-}
-
-// <head>
-//   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-// </head>
-
-// This is the representation of the model in the app
-// view view: fn(model) -> Element(Msg),
 fn view(model: Model) -> Element(Msg) {
   element.fragment([
     html.head([], [
@@ -46,12 +34,34 @@ fn view(model: Model) -> Element(Msg) {
         "",
       ),
     ]),
-    html.div([attribute.class("flex justify-center width-100 gap-4 mt-4")], [
-      html.button([event.on_click(UserClickDecrement)], [html.text("Decrement")]),
-      html.p([], [html.text(int.to_string(model.count))]),
-      html.button([event.on_click(UserClickIncrement)], [html.text("Increment")]),
+    html.section([attribute.class("width-100")], [
+      html.h1([attribute.class("text-center mt-16")], [html.text("Expenses")]),
+      html.div([attribute.class("width-100 flex justify-center")], [
+        expenses_list(model.expenses),
+      ]),
     ]),
   ])
+}
+
+fn expenses_list(expenses: List(Expense)) -> Element(msg) {
+  html.ul(
+    [attribute.class("mt-4")],
+    list.map(expenses, fn(item) {
+      html.li([], [
+        html.div([attribute.class("mt-2")], [
+          html.h2([], [html.text("Title: " <> item.title)]),
+          html.p([], [
+            html.text(
+              "Description: "
+              <> item.description
+              <> " Price: "
+              <> float.to_string(item.amount),
+            ),
+          ]),
+        ]),
+      ])
+    }),
+  )
 }
 
 pub fn main() -> Nil {
